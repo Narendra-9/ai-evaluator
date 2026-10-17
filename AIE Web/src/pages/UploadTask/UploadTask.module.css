@@ -1,0 +1,164 @@
+.taskUploadContainer {
+  margin-top: 3rem;
+  margin-left: 3rem;
+  padding: 2rem;
+}
+
+.taskpreview {
+  border: 1px solid black;
+  width: 100%;
+  max-width: 70rem;
+  box-sizing: border-box;
+  margin: auto;
+  border-radius: 5px;
+}
+
+.taskHeader {
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid black;
+}
+.taskId {
+  background-color: var(--solid-blue-80);
+  border-top-left-radius: 5px;
+  height: 2rem;
+  width: 9rem;
+  color: white;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.taskId p{
+    font-size: 0.9rem;
+    margin: 0;
+}
+.taskId h6 {
+  margin: 0;
+}
+.title {
+  background-color: var(--solid-blue-10);
+  height: 1.5rem;
+  width: 90rem;
+  display: flex;
+  align-items: center;
+  border-top-right-radius: 5px;
+  padding: 1rem;
+}
+
+.title h6 {
+  margin: 0;
+}
+
+.taskContent {
+  padding: 1rem;
+}
+
+.taskContentData {
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+
+.rubickTask h5 {
+  text-decoration: underline;
+  color: var(--solid-blue-80);
+}
+
+.uploadFileSection {
+  border: 1px solid black;
+  width: 100%;
+  max-width: 70rem;
+  box-sizing: border-box;
+  margin: auto;
+  border-radius: 5px;
+  margin-top: 2rem;
+}
+.uploadFiletitle {
+  background-color: var(--solid-blue-10);
+  height: 2rem;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  border-bottom: 1px solid black;
+  
+}
+.uploadFiletitle h6{
+    margin: 0;
+}
+
+.taskFileUpload{
+    padding-top: 1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.taskUploadSection{
+    display: flex;
+    justify-content: center;
+    border: 1px dashed black ;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.7rem;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.taskUploadSection p{
+
+    color: var(--solid-blue-80);
+}
+
+.rubricsHeaders{
+
+    margin: 0;
+    font-weight: 400;
+    font-size: 1rem;
+}
+.rubricsHeaders ul li{
+    font-weight: 200;
+}
+
+.listItems{
+    font-weight: 300;
+    font-size: 0.9rem;
+}
+
+
+.modalGifContent{
+  padding: 0.6rem;
+  border-radius: 0.5rem;
+  height: 24rem;
+  width: auto;
+
+}
+
+.progressBar{
+  padding: 0.3rem;
+  align-items: center;
+  
+}
+
+.progressBar p{
+  align-items: center;
+  display: flex ;
+  justify-content: center;
+  margin-top: 0.7rem;
+  margin-bottom: 0;
+}
+
+.selectedFile{
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.overDueTask{
+  color: var(--solid-orange-color);
+  display: flex;
+  justify-content: space-around;
+}

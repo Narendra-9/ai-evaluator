@@ -1,0 +1,29 @@
+.viewTasks {
+    margin-top: 4.5rem;
+    margin-left: 4rem;
+  }
+  
+  .viewTasks h4{
+      text-decoration: underline;
+  }
+  
+  .taskTable {
+    min-width: 98%;
+    max-width: fit-content;
+    
+  }
+  
+  .taskTable td{
+      border: 1px solid #ccc;
+      text-align: center;
+      padding: 3px;
+  }
+  
+  .taskTable thead tr th {
+    border: 1px solid #ccc;
+    padding: 8px;
+    background: #f4f4f4;
+    text-align: center;
+    width: 5rem;
+    
+  }

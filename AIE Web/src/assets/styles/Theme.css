@@ -1,0 +1,16 @@
+:root {
+    --red-orange-color: #ff5640;
+    --solid-blue-color: #192b37;
+    --pure-white-color: #ffffff;
+    --solid-blue-20: #D1D5D7;
+    --solid-blue-10: #E8EAEB;
+    --solid-orange-color:#A72925;
+    --solid-blue-80 :#47555F;
+    
+    --light-signal-positive: #2d9c5b;
+    --light-signal-negative: #d4403b;
+    --light-signal-warning: #eb9410;
+    --dark-signal-positive: #3dd17b;
+    --dark-signal-negative: #e84641;
+    --dark-signal-warning: #f99c11;
+  }

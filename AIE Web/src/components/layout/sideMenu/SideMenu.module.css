@@ -1,0 +1,42 @@
+.sideMenu {
+  background-color: var(--solid-blue-10);
+  position: fixed;
+  height: 100%;
+  width: 3rem;
+  top: 3.1rem;
+}
+
+.icon {
+  height: 1.5rem;
+  width: 1.5rem;
+}
+
+.menus {
+  list-style: none;
+  padding: 0 !important;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.menu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 3rem;
+  cursor: pointer;
+}
+
+
+.menu:hover{
+  background-color: #9c9c9cad;
+}
+
+.link{
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+}

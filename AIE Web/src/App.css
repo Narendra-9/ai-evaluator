@@ -1,0 +1,59 @@
+@font-face {
+  font-family: "Dava Sans";
+  src: url("../src/assets/fonts/DavaSans-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Dava Sans";
+  src: url("../src/assets/fonts/DavaSans-LightItalic.otf") format("opentype");
+  font-weight: 300;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Dava Sans";
+  src: url("../src/assets/fonts/DavaSans-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Dava Sans";
+  src: url("../src/assets/fonts/DavaSans-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Dava Sans";
+  src: url("../src/assets/fonts/DavaSans-MediumItalic.otf") format("opentype");
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Dava Sans";
+  src: url("../src/assets/fonts/DavaSans-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Dava Sans";
+  src: url("../src/assets/fonts/DavaSans-BoldItalic.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+}
+
+
+* {
+  font-family: 'Dava Sans', sans-serif;
+}
+
+
+
+h4{
+  color: var(--red-orange-color) !important;
+}

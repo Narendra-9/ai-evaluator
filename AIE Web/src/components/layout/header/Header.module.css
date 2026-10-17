@@ -1,0 +1,28 @@
+.header{
+    background-color: var(--red-orange-color);
+    width: 100%;
+    position: fixed;
+    top: 0%;
+    height: 50px;
+    color: var(--pure-white-color);
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    align-items: baseline;
+    z-index: 999 !important;
+}
+
+.logout{
+    height: 1.4rem;
+    width: auto;
+    cursor: pointer;
+}
+
+.left{
+    display: flex;
+}
+
+.product{
+    font-weight: bold;
+    margin-left: 1rem;
+}
