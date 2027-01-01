@@ -1,80 +1,123 @@
 # AI Evaluator
 
-AI Evaluator is a web application for reviewing coding task submissions against a defined rubric. Managers create tasks with scoring criteria. Employees upload their work as a ZIP file and receive a score and feedback generated with the OpenAI API. Both sides can review the resulting reports in the web app.
+**Reviews a whole coding project against your own rubric, and explains every mark.**
 
-## What the project does
+🏆 Second place, regional Speed Coding Challenge, 2025
 
-- **Task creation:** Managers define a task, due date, reference summary, and rubric items with maximum scores.
-- **Submission and evaluation:** Employees view tasks and upload a ZIP of their code. The API reads supported source files, summarizes them in chunks, and evaluates the summaries against the task rubric.
-- **Results:** The application stores an overall score, AI feedback, and a score and comment for each criterion. Employees can view their results; managers can review results by task.
-- **Role-based screens:** The frontend provides separate views for `USER` and `MANAGER` accounts.
+`LLM as a judge` · `GPT-4` · `GPT-3.5` · `Java` · `Spring WebFlux` · `React` · `PostgreSQL`
 
-The evaluation currently reads `.java`, `.js`, `.jsx`, `.sql`, and `.py` files from uploaded ZIP archives. AI-generated scores and feedback should be reviewed by a person before they are used for consequential decisions.
+---
+
+## The problem
+
+Reviewing code by hand is slow, and it isn't always fair. Marking a batch of coding assignments can take days, and two reviewers can score the same work differently. People wait for feedback, then can't always see why they got the mark.
+
+## The solution
+
+AI Evaluator is a reviewer that follows **the manager's standards, not its own**.
+
+The manager sets the task, the rubric and what good work looks like. People upload their project as a ZIP file. The AI scores it on each point of that rubric and gives a reason for each score, turning days of marking into minutes.
+
+| For managers and trainers | For the people being reviewed |
+| --- | --- |
+| Set a task, a due date and a rubric | See assigned tasks in one place |
+| Describe what good work looks like | Upload a whole project at once |
+| See everyone's results for a task | Get a score, a reason for each mark, and overall feedback |
 
 ## How it works
 
-1. A manager creates a task and its scoring rubric.
-2. An employee opens the task and uploads a ZIP file containing their solution.
-3. The Spring Boot API extracts supported files and sends code summaries and rubric context to OpenAI.
-4. The API saves the overall evaluation and criterion scores in PostgreSQL.
-5. The employee and manager view the stored results in the React app.
+The hard part was size. GPT-3.5 and GPT-4 could read only a limited amount at a time, so sending a whole project and asking for a score wasn't an option. The work is split into two stages: **read everything first, then judge the whole picture.**
 
-## Technology
+```mermaid
+flowchart TD
+    A[Project ZIP] --> B[Pick out the code and<br/>split it into small parts]
+    B --> C[GPT-3.5 reads all parts in parallel<br/>and takes notes, without scoring]
+    R[Task, rubric and<br/>what good work looks like] --> D
+    C --> D[GPT-4 judges the whole project]
+    D --> E[Report with a score and<br/>a reason for each criterion]
+```
 
-| Layer | Technology |
+It reads Java, JavaScript, React, SQL and Python files.
+
+### What a review looks like
+
+An illustration, using the rubric from the sample task "Online Exam Portal":
+
+| Criterion | Score | Why |
+| --- | --- | --- |
+| Exam Functionality | 9 / 10 | Students can start and submit an exam, and see their result straight away. |
+| Score Handling | 8 / 10 | Scores are calculated on the server and saved. Unanswered questions aren't handled. |
+| Security & Validation | 4 / 10 | Input is checked, but a student can open another student's result. |
+
+## Engineering decisions
+
+**The right model for each job.** Reading is simple and there is a lot of it, so the lighter GPT-3.5 does it. GPT-4 is stronger and costs more, so it is saved for the judging.
+
+**Reading and scoring are kept apart.** The reading stage is told not to score. Marks are given once, with the whole project in view, instead of being added up from isolated pieces.
+
+**Parallel, not one by one.** The parts are read in parallel, so a bigger project doesn't mean a much longer wait.
+
+**Relevance before quality.** The judge is told to check that the work answers the task before scoring anything. Well-written code for the wrong problem should score zero.
+
+**Results a system can use.** The judge must answer in a fixed format, so each score and comment can be stored and shown in a report, not lost in a chat.
+
+**Consistency by design.** Everyone is measured against the same rubric, and the models run on their most predictable setting so scores vary as little as possible.
+
+**A person makes the final call.** The AI does the reading and explains its marks. The reviewer stays responsible for the decision.
+
+## Built with
+
+| Part | Technology |
 | --- | --- |
-| Frontend | React 19, Vite, React Router, Bootstrap |
-| API | Java 17, Spring Boot 3, Spring WebFlux |
-| Data | PostgreSQL, Spring Data R2DBC, Flyway |
-| Evaluation | OpenAI API |
-
-## Repository layout
+| Web app | React 19, Vite, Bootstrap, Chart.js |
+| Backend | Java 17, Spring Boot 3, Spring WebFlux |
+| Data | PostgreSQL, R2DBC, Flyway |
+| AI | OpenAI API: GPT-3.5 to read, GPT-4 to judge |
 
 ```text
-AIE Web/   # React frontend
-AIE Api/   # Spring Boot API and database migrations
+AIE Web/   the web app
+AIE Api/   the backend, AI review and database setup
 ```
 
-## Run locally
+## Run it locally
 
-You need Java 17, Node.js with npm, PostgreSQL, and an OpenAI API key. The sample backend configuration expects a PostgreSQL database named `AIE` and a schema named `development` on `localhost:5432`. Create both before starting the API. Adjust the sample configuration if your database uses different connection details.
+You need Java 17, Node.js, PostgreSQL and an OpenAI API key.
 
-In a PowerShell terminal, copy the backend configuration template, set your credentials, and start the API:
+**1. Create the database**
 
-```powershell
-cd 'AIE Api'
-Copy-Item 'src/main/resources/application-local.properties.example' 'src/main/resources/application-local.properties'
-$env:DB_PASSWORD = '<your-postgres-password>'
-$env:OPENAI_API_KEY = '<your-api-key>'
-.\mvnw.cmd spring-boot:run
+```bash
+createdb -U postgres AIE
+psql -U postgres -d AIE -c "CREATE SCHEMA development;"
 ```
 
-The API runs at `http://localhost:8085` and uses the `local` Spring profile by default. It reads the OpenAI key from `OPENAI_API_KEY` and the sample database password from `DB_PASSWORD`. The actual local properties file is ignored by Git.
+**2. Start the backend**
 
-In a second terminal, start the frontend:
+```bash
+cd "AIE Api"
+cp src/main/resources/application-local.properties.example src/main/resources/application-local.properties
+export DB_PASSWORD="your-postgres-password"
+export OPENAI_API_KEY="your-openai-key"
+sh mvnw spring-boot:run
+```
 
-```powershell
-cd 'AIE Web'
-Copy-Item '.env.example' '.env'
+The tables and sample data are created on the first start.
+
+**3. Start the web app** in a second terminal, from the project's main folder
+
+```bash
+cd "AIE Web"
+cp .env.example .env
 npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. The frontend's `.env` points `VITE_API_BASE_URL` to `http://localhost:8085/api`. Run `npm run build` in `AIE Web` to create a production frontend bundle.
+Open the address it prints. Sample manager and employee accounts are in the [sample data file](AIE%20Api/src/main/resources/db/migration/V2__insert_data.sql). All the people in it are made up.
 
-## Main API routes
+<details>
+<summary>On Windows (PowerShell)</summary>
 
-| Method | Route | Purpose |
-| --- | --- | --- |
-| `POST` | `/api/user/login` | Sign in |
-| `GET`, `POST` | `/api/tasks` | List or create tasks |
-| `GET` | `/api/tasks/{taskId}` | Get a task and its rubric |
-| `GET` | `/api/tasks/employee/{employeeId}` | List an employee's tasks |
-| `POST` | `/api/evaluate/upload` | Upload a submission for evaluation |
-| `GET` | `/api/evaluations/employee/{employeeId}` | View employee results |
-| `GET` | `/api/evaluations/task/{taskId}` | View results for a task |
-| `GET` | `/api/evaluations/{id}/withCriteria` | View a result with criterion scores |
+Use `Copy-Item` instead of `cp`, `$env:NAME = "value"` instead of `export`, and `.\mvnw.cmd spring-boot:run` to start the backend.
 
-## Credential handling
+</details>
 
-Keep OpenAI keys on the backend in `OPENAI_API_KEY`. Do not commit keys or passwords to source control or add them to frontend variables prefixed `VITE_`, because those values are included in browser code. If a key has been committed or shared, revoke it and use a new one.
+> This version is meant to run on your own machine, with sample accounts. Add full authentication and upload checks before putting it on the internet.
